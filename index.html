@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS // APERIODIC LABS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        studioBlack: '#050507',
+                        studioWhite: '#f5f5f7',
+                        studioGray: '#1d1d1f',
+                        studioBorder: '#323236',
+                        studioMuted: '#86868b'
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="antialiased bg-studioBlack text-studioWhite">
+
+    <!-- ─── NAVIGATION BAR ─── -->
+    <nav class="sticky top-0 z-40 w-full border-b border-studioBorder/50 bg-studioBlack/80 backdrop-blur-md transition-all">
+        <div class="mx-auto flex max-w-7xl h-14 items-center justify-between px-6">
+            <div class="text-xs font-semibold tracking-[0.25em] uppercase cursor-pointer text-studioWhite">
+                Nexus // Studio
+            </div>
+            
+            <!-- Category Navigation & Search Integration -->
+            <div class="hidden md:flex items-center space-x-8 text-[11px] font-medium tracking-wider text-studioMuted">
+                <button data-category="all" class="filter-btn active-filter transition-colors hover:text-studioWhite">ALL</button>
+                <button data-category="audio" class="filter-btn transition-colors hover:text-studioWhite">AUDIO</button>
+                <button data-category="wearables" class="filter-btn transition-colors hover:text-studioWhite">WEARABLES</button>
+                <button data-category="cyber" class="filter-btn transition-colors hover:text-studioWhite">CYBER</button>
+                
+                <!-- Search Bar Container -->
+                <div class="relative flex items-center border-l border-studioBorder/50 pl-6 ml-2">
+                    <input type="text" id="search-input" placeholder="Search devices..." class="bg-transparent border-b border-transparent focus:border-studioMuted/50 focus:outline-none text-studioWhite text-[11px] font-mono w-32 transition-all duration-300 focus:w-44 py-0.5">
+                </div>
+            </div>
+
+            <!-- Right Controls: Auth & Cart -->
+            <div class="flex items-center space-x-4">
+                <button id="auth-trigger" class="text-[11px] tracking-widest text-studioMuted hover:text-studioWhite font-mono transition-colors">
+                    // AUTH_SIGN_IN
+                </button>
+                
+                <button id="cart-trigger" class="relative flex items-center justify-center p-2 text-studioWhite active:scale-95 transition-transform">
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                    </svg>
+                    <span id="cart-badge" class="absolute top-0 right-0 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-studioWhite text-[8px] font-bold text-studioBlack opacity-0 transition-all duration-300">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ─── HERO INTERACTIVE FEATURE SECTION ─── -->
+    <header class="mx-auto max-w-7xl px-6 pt-12 pb-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center border-b border-studioBorder/30 pb-12">
+            <div class="lg:col-span-5 text-center md:text-left">
+                <p class="text-[10px] font-semibold tracking-[0.4em] text-studioMuted uppercase mb-3">// ARCHITECTURE_EDITION_2026</p>
+                <h1 class="text-4xl font-light tracking-tight text-studioWhite md:text-5xl lg:text-6xl leading-tight">
+                    Less noise.<br>More frequency.
+                </h1>
+                <p class="mt-4 text-xs text-studioMuted font-light leading-relaxed max-w-sm">
+                    A curated catalog ecosystem designed for computational setups, leveraging structural minimalism and functional symmetry.
+                </p>
+            </div>
+            <div class="lg:col-span-7 w-full aspect-[21/9] bg-gradient-to-r from-studioGray to-studioBlack border border-studioBorder/40 overflow-hidden relative group">
+                <div class="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+                <div class="absolute inset-0 flex flex-col justify-between p-6 z-10">
+                    <span class="text-[9px] font-mono text-studioMuted">// FEATURED_LABS_PROJECT</span>
+                    <h2 class="text-sm tracking-widest uppercase text-studioWhite font-light">NEXUS MONOLITH INTERFACE</h2>
+                </div>
+                <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80" alt="Hero art" class="absolute inset-0 w-full h-full object-cover opacity-40 mix-blend-luminosity group-hover:scale-105 transition-transform duration-700 ease-out">
+            </div>
+        </div>
+    </header>
+
+    <!-- ─── CATALOG SECTION ─── -->
+    <main class="mx-auto max-w-7xl px-6 py-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8 border-b border-studioBorder/20 pb-4">
+    <div class="flex items-center space-x-4">
+        <h2 id="catalog-title" class="text-xs font-mono tracking-widest text-studioMuted">// DESKTOP_CATALOG (ALL)</h2>
+        <span id="product-count" class="text-[9px] font-mono bg-studioGray border border-studioBorder/60 text-studioMuted px-2 py-0.5">24 ITEMS</span>
+    </div>
+    
+    <div class="flex items-center space-x-2 text-[11px] font-mono text-studioMuted">
+        <span>SORT_BY //</span>
+        <select id="sort-engine" class="bg-studioBlack border border-studioBorder/60 focus:border-studioMuted text-studioWhite text-[11px] font-mono px-2 py-1 outline-none cursor-pointer tracking-wider rounded-none transition-colors">
+            <option value="default" class="bg-studioGray">DEFAULT_INDEX</option>
+            <option value="price-low" class="bg-studioGray">PRICE: LOW_TO_HIGH</option>
+            <option value="price-high" class="bg-studioGray">PRICE: HIGH_TO_LOW</option>
+            <option value="alpha-az" class="bg-studioGray">INDEX: A_TO_Z</option>
+        </select>
+    </div>
+</div>
+        <div id="product-grid" class="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            <!-- Dynamically Rendered -->
+        </div>
+    </main>
+
+    <!-- ─── SLIDE-OVER BAG PANEL ─── -->
+    <div id="cart-sidebar" class="fixed inset-0 z-50 pointer-events-none overflow-hidden">
+        <div id="cart-backdrop" class="absolute inset-0 bg-studioBlack/60 opacity-0 backdrop-blur-sm transition-opacity duration-500 pointer-events-none"></div>
+        <div class="absolute inset-y-0 right-0 flex max-w-full pl-10">
+            <div id="cart-panel" class="w-screen max-w-sm transform translate-x-full border-l border-studioBorder/50 bg-studioBlack/90 backdrop-blur-xl p-6 shadow-2xl transition-transform duration-500 ease-out pointer-events-auto flex flex-col h-full">
+                <div class="flex items-center justify-between border-b border-studioBorder/40 pb-4">
+                    <h2 class="text-[11px] font-semibold tracking-widest text-studioWhite uppercase">YOUR BAG</h2>
+                    <button id="cart-close" class="text-studioMuted hover:text-studioWhite transition-colors">
+                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                    </button>
+                </div>
+                <div id="cart-items-container" class="mt-6 flex-1 overflow-y-auto space-y-6 pr-1">
+                    <div id="cart-empty-state" class="flex flex-col items-center justify-center h-48 text-center text-studioMuted">
+                        <p class="text-[10px] tracking-wider">BAG IS CURRENTLY EMPTY</p>
+                    </div>
+                </div>
+                <div class="border-t border-studioBorder/40 pt-4 mt-auto">
+                    <div class="flex justify-between text-[10px] tracking-widest text-studioMuted uppercase mb-4">
+                        <span>SUBTOTAL</span>
+                        <span id="cart-subtotal" class="text-studioWhite font-mono text-xs">$0.00</span>
+                    </div>
+                    <button id="checkout-btn" class="w-full bg-studioWhite py-2.5 text-[10px] font-semibold tracking-[0.25em] text-studioBlack uppercase hover:bg-studioWhite/90 transition-all">PROCEED TO CHECKOUT</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── AUTH MODAL PANEL (SIGN IN / SIGN UP) ─── -->
+    <div id="auth-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300 bg-studioBlack/70 backdrop-blur-xs">
+        <div class="w-full max-w-sm bg-studioGray border border-studioBorder p-6 relative shadow-2xl">
+            <button id="auth-close" class="absolute top-4 right-4 text-studioMuted hover:text-studioWhite transition-colors">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
+            
+            <div id="auth-tab-header" class="flex space-x-6 border-b border-studioBorder/50 pb-3 mb-6 text-xs font-mono tracking-widest text-studioMuted">
+                <button id="tab-login" class="text-studioWhite border-b border-studioWhite pb-3 -mb-[13px] transition-all">LOGIN</button>
+                <button id="tab-register" class="transition-all">SIGN_UP</button>
+            </div>
+
+            <!-- Login / Signup Form Configuration -->
+            <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-[9px] font-mono text-studioMuted tracking-wider uppercase mb-1">Email Address</label>
+                    <input type="email" required class="w-full bg-studioBlack border border-studioBorder/60 focus:border-studioMuted focus:outline-none p-2 text-xs text-studioWhite rounded-none font-mono">
+                </div>
+                <div>
+                    <label class="block text-[9px] font-mono text-studioMuted tracking-wider uppercase mb-1">Password</label>
+                    <input type="password" required class="w-full bg-studioBlack border border-studioBorder/60 focus:border-studioMuted focus:outline-none p-2 text-xs text-studioWhite rounded-none font-mono">
+                </div>
+                <button type="submit" id="auth-submit-btn" class="w-full bg-studioWhite text-studioBlack py-2 text-[10px] font-semibold tracking-widest uppercase hover:bg-studioWhite/90 transition-all mt-2">ACCESS_CORE</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ─── INTERACTIVE QUICK VIEW MODAL ─── -->
+    <div id="quickview-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300 bg-studioBlack/70 backdrop-blur-xs">
+        <div class="w-full max-w-2xl bg-studioGray border border-studioBorder p-6 relative grid grid-cols-1 md:grid-cols-2 gap-6 shadow-2xl">
+            <button id="quickview-close" class="absolute top-4 right-4 text-studioMuted hover:text-studioWhite z-10">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
+            <div class="aspect-square bg-studioBlack border border-studioBorder/40 overflow-hidden">
+                <img id="qv-image" src="" alt="" class="w-full h-full object-cover">
+            </div>
+            <div class="flex flex-col justify-between py-2">
+                <div>
+                    <span id="qv-category" class="text-[9px] font-mono text-studioMuted tracking-widest uppercase"></span>
+                    <h3 id="qv-name" class="text-sm font-semibold tracking-wider text-studioWhite uppercase mt-1"></h3>
+                    <p id="qv-price" class="text-xs font-mono text-studioWhite mt-2"></p>
+                    <p id="qv-desc" class="text-xs text-studioMuted font-light leading-relaxed mt-4"></p>
+                </div>
+                <button id="qv-add-btn" class="w-full bg-studioWhite text-studioBlack py-2 text-[10px] font-semibold tracking-widest uppercase hover:bg-studioWhite/90 transition-all mt-4">ADD TO BAG</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toast-notification" class="fixed bottom-6 left-6 border border-studioBorder bg-studioGray text-studioWhite px-4 py-2.5 text-[10px] tracking-wider font-mono opacity-0 pointer-events-none transition-all duration-300 transform translate-y-2 z-50">
+        // SYSTEM_READY
+    </div>
+
+    <!-- ─── STANDARD RECRUITER FOOTER ─── -->
+    <footer class="mx-auto max-w-7xl px-6 py-12 border-t border-studioBorder/20 mt-16 text-center md:text-left">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-[11px] font-mono text-studioMuted">
+            <div>
+                <h4 class="text-studioWhite font-semibold tracking-widest mb-3 uppercase">// CHANNELS</h4>
+                <p class="hover:text-studioWhite cursor-pointer mb-1.5">Terminal Live</p>
+                <p class="hover:text-studioWhite cursor-pointer mb-1.5">Aperiodic Audio</p>
+            </div>
+            <div>
+                <h4 class="text-studioWhite font-semibold tracking-widest mb-3 uppercase">// INTERFACE</h4>
+                <p class="hover:text-studioWhite cursor-pointer mb-1.5">Security Logs</p>
+                <p class="hover:text-studioWhite cursor-pointer mb-1.5">System Hardware</p>
+            </div>
+            <div class="md:col-span-2 text-xs font-sans font-light md:text-right">
+                <p class="text-studioWhite tracking-wider font-medium">NEXUS OPERATING SYSTEM v0.2</p>
+                <p class="mt-2 text-studioMuted">Built with clean structural components for design portfolio testing sequences.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
