@@ -1,4 +1,4 @@
-// 📦 OPTIMIZED & RE-VALIDATED PREMIUM PRODUCT DATA STACK (24 ITEMS)
+
 const products = [
     // ─── AUDIO CATEGORY ───
     {
